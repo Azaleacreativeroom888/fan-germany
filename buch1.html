@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapitel 1 – Waldmärchen Manga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Nunito:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-deep: #1a2e1a;
+      --forest-mid:  #2d5a27;
+      --forest-light:#4a8c3f;
+      --forest-pale: #7ab648;
+      --moss:        #5c7a3e;
+      --fern:        #3d6b35;
+      --bark:        #5c3d1e;
+      --bark-light:  #8b6340;
+      --gold:        #c9a84c;
+      --gold-light:  #e8c96e;
+      --cream:       #f5edd6;
+      --cream-dark:  #e8d5b0;
+      --card-bg:     rgba(28,52,24,0.88);
+      --card-border: rgba(74,140,63,0.25);
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Nunito',sans-serif;
+      background-color:var(--forest-deep);
+      color:var(--cream);
+      min-height:100vh; overflow-x:hidden;
+    }
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background:
+        radial-gradient(ellipse at 15% 65%, rgba(45,90,39,.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 30%, rgba(74,140,63,.08) 0%, transparent 50%);
+      pointer-events:none; z-index:0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0;
+      width:100%; z-index:200; height:60px; padding:0 24px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(13,24,13,.97); backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(74,140,63,.2);
+    }
+    .nav-logo { font-family:'Cinzel Decorative',serif; font-size:1.1rem; color:var(--gold); text-decoration:none; letter-spacing:2px; z-index:201; flex-shrink:0; }
+    .nav-logo span { color:var(--forest-pale); }
+    .nav-toggle {
+      display:none; flex-direction:column; justify-content:center; align-items:center;
+      gap:5px; width:44px; height:44px; background:none; border:none; cursor:pointer; z-index:201; padding:4px; flex-shrink:0;
+    }
+    .nav-toggle span { display:block; width:24px; height:2px; background:var(--cream); border-radius:2px; transition:transform .35s,opacity .35s,width .35s; transform-origin:center; }
+    .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .nav-toggle.open span:nth-child(2){opacity:0;width:0;}
+    .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .nav-links { display:flex; gap:32px; list-style:none; align-items:center; }
+    .nav-links a { color:var(--cream-dark); text-decoration:none; font-family:'IM Fell English',serif; font-size:.95rem; letter-spacing:1px; transition:color .3s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--gold); transition:width .3s; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-links a:hover::after,.nav-links a.active::after { width:100%; }
+    .nav-links a.active { color:var(--gold); }
+    .nav-overlay { display:none; position:fixed; inset:0; z-index:199; background:rgba(0,0,0,.5); }
+    .nav-overlay.open { display:block; }
+    @media(max-width:680px){
+      nav { padding:0 16px; }
+      .nav-toggle { display:flex; }
+      .nav-links {
+        position:fixed; top:0; right:0; width:min(280px,80vw); height:100vh;
+        flex-direction:column; align-items:flex-start; gap:0;
+        background:rgba(13,24,13,.98); border-left:1px solid rgba(74,140,63,.25);
+        padding:80px 0 40px; transform:translateX(100%);
+        transition:transform .4s cubic-bezier(.4,0,.2,1); backdrop-filter:blur(8px); z-index:200;
+      }
+      .nav-links.open { transform:translateX(0); }
+      .nav-links li { width:100%; }
+      .nav-links a { display:block; padding:16px 32px; font-size:1.1rem; letter-spacing:1.5px; border-bottom:1px solid rgba(74,140,63,.1); }
+      .nav-links a::after { display:none; }
+      .nav-links a:hover { background:rgba(45,90,39,.2); }
+      .nav-links a.active { background:rgba(45,90,39,.25); }
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      position:relative; z-index:10;
+      padding:100px 32px 52px; text-align:center; overflow:hidden;
+    }
+    .page-header::before {
+      content:'📖 📖 📖 📖 📖 📖 📖 📖 📖 📖';
+      position:absolute; bottom:-6px; left:0; right:0;
+      font-size:3.2rem; opacity:.04; white-space:nowrap; overflow:hidden;
+      letter-spacing:14px; line-height:1.6; pointer-events:none;
+    }
+    .page-header::after {
+      content:''; position:absolute; bottom:0; left:10%; width:80%; height:1px;
+      background:linear-gradient(to right,transparent,var(--moss),var(--gold),var(--moss),transparent);
+    }
+    .book-label {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:.82rem; letter-spacing:3px; text-transform:uppercase;
+      color:var(--forest-pale); margin-bottom:12px; position:relative;
+    }
+    .page-title {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:clamp(1.5rem,4.5vw,2.4rem); color:var(--gold);
+      text-shadow:0 4px 20px rgba(201,168,76,.25);
+      line-height:1.3; margin-bottom:10px; position:relative;
+    }
+    .chapter-num {
+      font-family:'Cinzel Decorative',serif; font-size:.9rem;
+      color:var(--cream-dark); opacity:.75; letter-spacing:2px; position:relative;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      position:relative; z-index:10;
+      max-width:760px; margin:48px auto 100px; padding:0 24px;
+    }
+
+    /* ── CHAPTER NAV ── */
+    .chapter-nav {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:16px; flex-wrap:wrap; margin-bottom:28px;
+    }
+    .chapter-nav a {
+      display:inline-flex; align-items:center; gap:6px;
+      color:var(--moss); text-decoration:none;
+      font-family:'IM Fell English',serif; font-size:.9rem;
+      padding:6px 0; border-bottom:1px solid transparent;
+      transition:color .2s, border-color .2s; white-space:nowrap;
+    }
+    .chapter-nav a:hover { color:var(--gold); border-color:var(--gold); }
+    .chapter-nav .center {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:.82rem; color:var(--moss); opacity:.85;
+    }
+
+    /* ── PASSAGE ── */
+    .passage {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:4px; overflow:hidden;
+      margin-bottom:8px;
+      animation:fadeUp .5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:none; }
+    }
+    .passage-header {
+      background:rgba(35,65,28,.9);
+      border-bottom:1px solid rgba(74,140,63,.25);
+      color:var(--gold);
+      padding:12px 24px;
+      font-family:'Cinzel Decorative',serif; font-size:.78rem;
+      letter-spacing:2px; text-transform:uppercase;
+      display:flex; align-items:center; gap:12px;
+    }
+    .passage-header::before { content:'§'; font-size:1rem; opacity:.6; }
+    .passage-body {
+      padding:28px 30px;
+      font-size:.97rem; line-height:2.1;
+      color:var(--cream-dark);
+    }
+    .passage-body p { margin-bottom:1.2rem; text-indent:1.2em; opacity:.92; }
+    .passage-body p:first-child { text-indent:0; }
+    .passage-body p:last-child { margin-bottom:0; }
+
+    .ornament {
+      text-align:center; color:var(--gold);
+      font-size:1rem; letter-spacing:.5rem; opacity:.5;
+      margin:28px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer { position:relative; z-index:10; text-align:center; padding:36px 24px 28px; border-top:1px solid rgba(74,140,63,.15); }
+    .footer-links { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:16px; }
+    .footer-links a { color:var(--moss); text-decoration:none; font-family:'IM Fell English',serif; font-size:.9rem; transition:color .3s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-copy { color:rgba(92,122,62,.5); font-size:.78rem; letter-spacing:1px; }
+
+    @media(max-width:560px){
+      .container { padding:0 16px; }
+      .passage-body { padding:22px 18px; }
+      .passage-header { padding:10px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Wald<span>märchen</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Startseite</a></li>
+      <li><a href="translation.html" class="active">Translation</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="gallery.html">Galerie</a></li>
+      <li><a href="contact.html">Kontakt</a></li>
+    </ul>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <div class="page-header">
+    <div class="book-label">Autor · Titel des Buches (Beispiel)</div>
+    <h1 class="page-title">Kapiteltitel hier einfügen</h1>
+    <div class="chapter-num">Kapitel 1</div>
+  </div>
+
+  <div class="container">
+
+    <!-- Kapitel-Navigation oben -->
+    <div class="chapter-nav">
+      <a href="novel.html">← Zurück zur Übersicht</a>
+      <span class="center">📖 Kapitel 1</span>
+      <a href="buch1_kap02.html">Kapitel 2 →</a>
+    </div>
+
+    <!-- Textabschnitte: .passage-Blöcke einfach per Copy & Paste vermehren -->
+
+    <div class="passage">
+      <div class="passage-header">Kapitel I</div>
+      <div class="passage-body">
+        <p>日本語訳をここに書く。段落は &lt;p&gt; タグで区切る。</p>
+        <p>次の段落。長い文章はここに続けて書く。</p>
+      </div>
+    </div>
+
+    <div class="ornament">✦ · · · ✦</div>
+
+    <div class="passage">
+      <div class="passage-header">Kapitel II</div>
+      <div class="passage-body">
+        <p>第2チャプターの翻訳テキストがここに入る。</p>
+      </div>
+    </div>
+
+    <!--
+    3つ目以降はここにコピペ：
+
+    <div class="ornament">✦ · · · ✦</div>
+    <div class="passage">
+      <div class="passage-header">Kapitel III</div>
+      <div class="passage-body">
+        <p>テキスト</p>
+      </div>
+    </div>
+    -->
+
+    <!-- Kapitel-Navigation unten -->
+    <div class="chapter-nav" style="margin-top:32px; margin-bottom:0;">
+      <a href="novel.html">← Zurück zur Übersicht</a>
+      <span></span>
+      <a href="buch1_kap02.html">Kapitel 2 →</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Startseite</a>
+      <a href="translation.html">Translation</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Galerie</a>
+      <a href="contact.html">Kontakt</a>
+    </div>
+    <p class="footer-copy">© 2026 Waldmärchen · Mit ♥ und Magie gemacht</p>
+  </footer>
+
+  <script>
+    (function(){
+      var toggle  = document.getElementById('navToggle');
+      var links   = document.getElementById('navLinks');
+      var overlay = document.getElementById('navOverlay');
+      if(!toggle||!links) return;
+      function closeNav(){
+        toggle.classList.remove('open'); links.classList.remove('open');
+        if(overlay) overlay.classList.remove('open');
+        document.body.style.overflow='';
+      }
+      toggle.addEventListener('click',function(){
+        if(links.classList.contains('open')){closeNav();}
+        else{toggle.classList.add('open');links.classList.add('open');if(overlay)overlay.classList.add('open');document.body.style.overflow='hidden';}
+      });
+      if(overlay) overlay.addEventListener('click',closeNav);
+      links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeNav);});
+    })();
+  </script>
+</body>
+</html>
